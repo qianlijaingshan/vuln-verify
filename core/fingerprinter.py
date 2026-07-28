@@ -58,7 +58,11 @@ class Fingerprinter:
         if m:
             profile.title = m.group(1).strip()
 
-        # 常见框架指纹（body关键词）
+        # 常见框架指纹（header + body）
+        set_cookie = headers.get("Set-Cookie", headers.get("set-cookie", ""))
+        if "rememberMe=deleteMe" in set_cookie:
+            profile.framework.append("Shiro")
+
         framework_checks = {
             "ThinkPHP": ["ThinkPHP", "thinkphp"],
             "Shiro": ["rememberMe=deleteMe", "Apache Shiro"],
